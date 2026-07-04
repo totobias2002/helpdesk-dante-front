@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { PrioridadBadge, EstadoBadge } from '../ui/Badge'
 import { COLORS } from '../../theme'
+import { formatFecha } from '../../utils/fecha'
 
 export default function TicketRow({ ticket }) {
   const navigate = useNavigate()
@@ -23,17 +24,24 @@ export default function TicketRow({ ticket }) {
       <td style={td}><PrioridadBadge prioridad={t.prioridad} /></td>
       <td style={td}><EstadoBadge estado={t.estado} /></td>
       <td style={td}>
-        {t.tecnico ? (
+        {t.tecnicos && t.tecnicos.length > 0 ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <div style={{
-              width: '24px', height: '24px', borderRadius: '50%',
-              backgroundColor: COLORS.primary,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#fff', fontSize: '0.65rem', fontWeight: '700',
-            }}>
-              {t.tecnico.nombre?.charAt(0).toUpperCase()}
+            <div style={{ display: 'flex' }}>
+              {t.tecnicos.slice(0, 3).map((tec, i) => (
+                <div key={tec.id} title={tec.nombre} style={{
+                  width: '24px', height: '24px', borderRadius: '50%',
+                  backgroundColor: COLORS.primary,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#fff', fontSize: '0.65rem', fontWeight: '700',
+                  border: `2px solid ${COLORS.card}`, marginLeft: i === 0 ? 0 : '-8px',
+                }}>
+                  {tec.nombre?.charAt(0).toUpperCase()}
+                </div>
+              ))}
             </div>
-            <span style={{ fontSize: '0.8rem', color: COLORS.textDark }}>{t.tecnico.nombre}</span>
+            <span style={{ fontSize: '0.8rem', color: COLORS.textDark }}>
+              {t.tecnicos.length === 1 ? t.tecnicos[0].nombre : `${t.tecnicos.length} técnicos`}
+            </span>
           </div>
         ) : (
           <span style={{ fontSize: '0.8rem', color: COLORS.textMuted }}>Sin asignar</span>
@@ -41,20 +49,8 @@ export default function TicketRow({ ticket }) {
       </td>
       <td style={td}>
         <span style={{ fontSize: '0.8rem', color: COLORS.textMuted }}>
-          {t.fechaCreacion ? new Date(t.fechaCreacion).toLocaleDateString('es-AR') : '-'}
+          {formatFecha(t.fechaCreacion)}
         </span>
-      </td>
-      <td style={td}>
-        <button
-          onClick={e => { e.stopPropagation(); navigate(`/tickets/${t.id}`) }}
-          style={{
-            backgroundColor: 'transparent', border: 'none',
-            color: COLORS.primary, fontWeight: '600', fontSize: '0.8rem',
-            cursor: 'pointer', padding: '0.25rem 0',
-          }}
-        >
-          Ver Detalle
-        </button>
       </td>
     </tr>
   )

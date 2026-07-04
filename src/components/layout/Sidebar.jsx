@@ -1,18 +1,17 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Ticket, Users, Wrench, Settings, User, LogOut } from 'lucide-react'
+import { LayoutDashboard, Ticket, Settings, User, LogOut, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { COLORS } from '../../theme'
 
 const navItems = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/tickets',   icon: Ticket,          label: 'Tickets' },
-  { to: '/clientes',  icon: Users,           label: 'Clients', adminOnly: false },
-  { to: '/tecnicos',  icon: Wrench,          label: 'Technicians' },
-  { to: '/settings',  icon: Settings,        label: 'Settings' },
+  { to: '/dashboard',  icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/tickets',    icon: Ticket,          label: 'Tickets' },
+  { to: '/usuarios',   icon: ShieldCheck,     label: 'Usuarios' },
+  { to: '/catalogos',  icon: Settings,        label: 'Catálogos', adminOnly: true },
 ]
 
 export default function Sidebar() {
-  const { user, isAdmin, logout } = useAuth()
+  const { user, isSuperAdmin, isGestor, logout } = useAuth()
   const navigate = useNavigate()
 
   const handleLogout = () => { logout(); navigate('/login') }
@@ -48,8 +47,9 @@ export default function Sidebar() {
 
       {/* Nav */}
       <nav style={{ flex: 1, padding: '1rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-        {navItems.map(({ to, icon: Icon, label, adminOnly }) => {
-          if (adminOnly === true && !isAdmin) return null
+        {navItems.map(({ to, icon: Icon, label, superAdminOnly, adminOnly }) => {
+          if (superAdminOnly === true && !isSuperAdmin) return null
+          if (adminOnly === true && !isGestor) return null
           return (
             <NavLink
               key={to}

@@ -56,3 +56,10 @@ export const estadoConfig = {
   FINALIZADO:  { label: 'FINALIZADO',  bg: '#E3FCEF', color: '#006644' },
   CERRADO:     { label: 'CERRADO',     bg: '#EBECF0', color: '#42526E' },
 }
+
+// ── Rol ──────────────────────────────────────────────────────────────────────
+export const rolConfig = {
+  SUPER_ADMIN: { label: 'SUPER ADMIN', bg: '#FFF0E6', color: '#A33500' },
+  ADMIN:       { label: 'ADMIN',       bg: '#DEEBFF', color: '#0747A6' },
+  TECNICO:     { label: 'TÉCNICO',     bg: '#E3FCEF', color: '#006644' },
+}

@@ -1,4 +1,5 @@
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { Search, Bell, HelpCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { COLORS } from '../../theme'
@@ -17,6 +18,18 @@ const pageTitles = {
 export default function TopBar() {
   const { user } = useAuth()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+
+  const handleSearch = e => {
+    if (e.key === 'Enter') {
+      if (query.trim()) {
+        navigate(`/tickets?q=${encodeURIComponent(query.trim())}`)
+      } else {
+        navigate('/tickets')
+      }
+    }
+  }
 
   const title = pageTitles[pathname] || (pathname.startsWith('/tickets/') ? 'Detalle de Ticket' : 'Panel')
 
@@ -48,7 +61,10 @@ export default function TopBar() {
         }}>
           <Search size={15} color={COLORS.textMuted} />
           <input
-            placeholder="Buscar tickets, clientes..."
+            placeholder="Buscar tickets..."
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            onKeyDown={handleSearch}
             style={{
               border: 'none', background: 'transparent', outline: 'none',
               fontSize: '0.85rem', color: COLORS.textDark, width: '200px',

@@ -20,7 +20,8 @@ api.interceptors.response.use(
   (error) => {
     const url = error.config?.url || ''
     const esEndpointAuth = url.includes('/auth/')
-    if (!esEndpointAuth && (error.response?.status === 401 || error.response?.status === 403)) {
+    // Redirigir al login si el token expiró o es inválido (401)
+    if (!esEndpointAuth && error.response?.status === 401) {
       localStorage.clear()
       window.location.href = '/login'
     }

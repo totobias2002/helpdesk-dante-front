@@ -14,3 +14,12 @@ export const asignarTicket = (id, idTecnico) =>
 
 export const cambiarEstado = (id, nuevoEstado) =>
   api.patch(`/tickets/${id}/estado`, null, { params: { nuevoEstado } }).then(r => r.data)
+
+export const desasignarTicket = (id, idTecnico) =>
+  api.patch(`/tickets/${id}/desasignar`, null, { params: idTecnico ? { idTecnico } : {} }).then(r => r.data)
+
+export const updateTicket = (id, data) =>
+  api.put(`/tickets/${id}`, data).then(r => r.data)
+
+export const deleteTicket = (id) =>
+  api.delete(`/tickets/${id}`)

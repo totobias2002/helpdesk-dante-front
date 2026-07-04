@@ -24,11 +24,14 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  const isSuperAdmin = user?.rol === 'SUPER_ADMIN'
   const isAdmin = user?.rol === 'ADMIN'
   const isTecnico = user?.rol === 'TECNICO'
+  // Permisos de gestión (asignar técnico, ver opciones admin): ADMIN y SUPER_ADMIN
+  const isGestor = isAdmin || isSuperAdmin
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAdmin, isTecnico }}>
+    <AuthContext.Provider value={{ user, login, logout, isSuperAdmin, isAdmin, isTecnico, isGestor }}>
       {children}
     </AuthContext.Provider>
   )

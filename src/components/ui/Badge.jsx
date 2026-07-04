@@ -1,4 +1,4 @@
-import { prioridadConfig, estadoConfig } from '../../theme'
+import { prioridadConfig, estadoConfig, rolConfig } from '../../theme'
 
 const badgeStyle = (bg, color) => ({
   backgroundColor: bg,
@@ -19,5 +19,10 @@ export function PrioridadBadge({ prioridad }) {
 
 export function EstadoBadge({ estado }) {
   const cfg = estadoConfig[estado] || { label: estado, bg: '#f1f5f9', color: '#475569' }
+  return <span style={badgeStyle(cfg.bg, cfg.color)}>{cfg.label}</span>
+}
+
+export function RolBadge({ rol }) {
+  const cfg = rolConfig[rol] || { label: rol, bg: '#f1f5f9', color: '#475569' }
   return <span style={badgeStyle(cfg.bg, cfg.color)}>{cfg.label}</span>
 }
